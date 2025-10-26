@@ -8,7 +8,7 @@ namespace zenith {
       int workers = 0;
       int shards = 64;
       size_t max_memory_mb = 256;
-      int fysnc_interval_ms = 1000;
+      int fsync_interval_ms = 1000;
 
       std::string eviction = "slru";
       std::string admission = "tiny_lfu";
