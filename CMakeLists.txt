@@ -1,6 +1,32 @@
 cmake_minimum_required(VERSION 3.30)
-project(zenithcache)
+project(zenithcache LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
+Set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-add_executable(zenithcache main.cpp)
+include(FetchContent)
+
+FetchContent_Declare(asio URL https://github.com/chriskohlhoff/asio/archive/refs/tags/asio-1-30-2.tar.gz)
+
+FetchContent_Declare(fmt URL https://github.com/fmtlib/fmt/archive/refs/tags/11.0.2.tar.gz)
+
+FetchContent_Declare(spdlog URL https://github.com/gabime/spdlog/archive/refs/tags/v1.13.0.tar.gz)
+
+FetchContent_Declare(yamlcpp URL https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-0.8.0.tar.gz)
+
+FetchContent_Declare(googletest URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz)
+
+FetchContent_Declare(benchmark URL https://github.com/google/benchmark/archive/refs/tags/v1.8.4.tar.gz)
+
+FetchContent_MakeAvailable(asio fmt spdlog yamlcpp googletest benchmark)
+
+add_library(zenithcache_lib)
+target_include_directories(zenithcache_lib PUBLIC include)
+target_link_libraries(zenithcache_lib PUBLIC fmt::fmt spdlog::spdlog_header_only yaml-cpp)
+target_compile_definitions(zenithcache_lib PUBLIC ASIO_STANDALONE)
+
+add_executable(zenithcache src/main.cpp)
+target_link_libraries(zenithcache PRIVATE zenithcache_lib)
+
+enable_testing()
