@@ -1,0 +1,9 @@
+port: 7070
+workers: 0 #auto hardware concurrency
+shards: 64
+max_memory_mb: 256
+fsync_interval_ms: 1000
+eviction: "slru"
+admission: "tiny_lfu"
+metrics_port:
+ 9090
