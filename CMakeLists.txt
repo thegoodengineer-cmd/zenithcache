@@ -13,7 +13,7 @@ FetchContent_Declare(fmt URL https://github.com/fmtlib/fmt/archive/refs/tags/11.
 
 FetchContent_Declare(spdlog URL https://github.com/gabime/spdlog/archive/refs/tags/v1.13.0.tar.gz)
 
-FetchContent_Declare(yamlcpp URL https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-0.8.0.tar.gz)
+FetchContent_Declare(yamlcpp URL https://github.com/jbeder/yaml-cpp/archive/refs/tags/0.8.0.tar.gz)
 
 FetchContent_Declare(googletest URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz)
 
