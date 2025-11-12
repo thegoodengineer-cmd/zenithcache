@@ -1,6 +1,8 @@
 #pragma once
 #include <optional>
 #include <string_view>
+#include <chrono>
+
 #include "zenith/common/types.h"
 
 namespace zenith {
