@@ -18,7 +18,7 @@ FetchContent_Declare(yamlcpp URL https://github.com/jbeder/yaml-cpp/archive/refs
 FetchContent_Declare(googletest URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz)
 
 FetchContent_Declare(benchmark URL https://github.com/google/benchmark/archive/refs/tags/v1.8.4.tar.gz)
-
+set(FMT_HEADER_ONLY ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(asio fmt spdlog yamlcpp googletest benchmark)
 
 add_library(zenithcache_lib)
