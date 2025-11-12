@@ -1,4 +1,6 @@
 #pragma once
+#include <array>
+#include <string>
 #include <asio.hpp>
 
 #include "zenith/core/kv_store.h"

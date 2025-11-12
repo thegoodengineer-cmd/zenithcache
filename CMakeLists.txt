@@ -22,14 +22,13 @@ FetchContent_Declare(benchmark URL https://github.com/google/benchmark/archive/r
 FetchContent_MakeAvailable(asio fmt spdlog yamlcpp googletest benchmark)
 
 add_library(zenithcache_lib)
-target_include_directories(zenithcache_lib PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(zenithcache_lib PUBLIC ${CMAKE_SOURCE_DIR}/include ${asio_SOURCE_DIR}/asio/include)
 find_package(Threads REQUIRED)
 target_link_libraries(zenithcache_lib
         PUBLIC
         fmt::fmt
         spdlog::spdlog_header_only
         yaml-cpp
-        asio::asio
         Threads::Threads
 )
 target_compile_definitions(zenithcache_lib PUBLIC ASIO_STANDALONE)
@@ -38,6 +37,8 @@ target_sources(zenithcache_lib
         src/config/config.cpp
         src/core/shard.cpp
         src/core/sharded_store.cpp
+        src/server/protocol.cpp
+        src/server/session.cpp
 )
 
 add_executable(zenithcache src/main.cpp)
