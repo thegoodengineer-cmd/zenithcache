@@ -3,6 +3,7 @@
 #include <thread>
 #include <vector>
 #include "zenith/core/sharded_store.h"
+#include "zenith/config/config.h"
 
 
 namespace zenith {
